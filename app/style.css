@@ -1,0 +1,265 @@
+/* Friday Ledger: a ticket-stub deal board. Paper white, ink navy, sale red
+   for prices, pine green for verified lows. One bold device: every deal is
+   a ticket stub with a perforated edge. Everything else stays quiet. */
+
+:root {
+  --paper: #fdfdfa;
+  --ink: #16233a;
+  --ink-soft: #4c5a70;
+  --line: #d8dde6;
+  --sale-red: #c8102e;
+  --sale-red-soft: #fbe9ec;
+  --pine: #0e7c5b;
+  --pine-soft: #e2f2ec;
+  --amber: #8a6100;
+  --amber-soft: #faf3dd;
+  --grey-soft: #eef0f3;
+  --navy-band: #16233a;
+  --focus: #1a5fb4;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+a { color: var(--focus); }
+a:visited { color: #5b3a8e; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* Masthead: a navy band, like the header of a printed sale circular. */
+.masthead {
+  background: var(--navy-band);
+  color: #fff;
+  padding: 28px 20px 22px;
+}
+.masthead-inner { max-width: 1020px; margin: 0 auto; }
+.masthead .dateline {
+  margin: 0 0 6px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b9c4d6;
+}
+.masthead h1 {
+  margin: 0;
+  font-size: 42px;
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.masthead .tagline {
+  margin: 8px 0 0;
+  max-width: 62ch;
+  font-size: 17px;
+  color: #dbe2ee;
+}
+.masthead .tagline strong { color: #ffd166; font-weight: 700; }
+
+.wrap { max-width: 1020px; margin: 0 auto; padding: 0 20px 48px; }
+
+/* Stats strip under the masthead. */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 2px solid var(--ink);
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+.stats #deal-count {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+/* Controls: search and filters. */
+.controls { padding: 18px 0 6px; }
+.controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.controls label { font-size: 14px; font-weight: 700; }
+.controls input[type="search"],
+.controls select {
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+.controls input[type="search"] { flex: 1 1 240px; min-width: 200px; }
+.controls select { max-width: 220px; }
+
+.pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
+.pill {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+.pill:hover { border-color: var(--ink); }
+.pill-on { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+/* Deal list: ticket stubs. Two columns on a wide screen so a shopper sees
+   several deals at once; one column on a narrow screen. */
+.deal-list { margin-top: 10px; }
+@media (min-width: 900px) {
+  .deal-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 18px;
+    align-items: start;
+  }
+}
+.ticket {
+  display: flex;
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  margin: 14px 0;
+  overflow: hidden;
+}
+.ticket:hover { border-color: var(--ink); }
+.stub {
+  flex: 0 0 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  background: var(--sale-red);
+  color: #fff;
+  border-right: 2px dashed #fff;
+  padding: 16px 6px;
+  text-align: center;
+}
+.stub-pct {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.stub-off { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; }
+.ticket-body { flex: 1; padding: 16px 18px 14px; min-width: 0; }
+.ticket-body h2, .ticket-body h3 { margin: 0 0 4px; }
+.deal-name { font-size: 19px; line-height: 1.3; }
+.deal-name a { color: var(--ink); text-decoration: none; }
+.deal-name a:hover { text-decoration: underline; }
+.deal-meta { margin: 0 0 8px; font-size: 14px; color: var(--ink-soft); }
+.deal-prices { margin: 0 0 8px; }
+.deal-prices .sale {
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--sale-red);
+  font-variant-numeric: tabular-nums;
+  margin-right: 10px;
+}
+.deal-prices .usual {
+  font-size: 16px;
+  color: var(--ink-soft);
+  text-decoration: line-through;
+  margin-right: 10px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.deal-prices .save {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--pine);
+  background: var(--pine-soft);
+  border-radius: 4px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+.verdict {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 800;
+  border-radius: 4px;
+  padding: 3px 9px;
+}
+.verdict-low { background: var(--pine-soft); color: var(--pine); }
+.verdict-strong { background: var(--amber-soft); color: var(--amber); }
+.verdict-routine { background: var(--grey-soft); color: var(--ink-soft); }
+.deal-evidence { margin: 10px 0 6px; max-width: 68ch; }
+.deal-check { margin: 0 0 10px; font-size: 13px; color: var(--ink-soft); }
+.deal-links { margin: 0; }
+.store-link {
+  display: inline-block;
+  font-weight: 800;
+  color: #fff;
+  background: var(--sale-red);
+  text-decoration: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  margin-right: 12px;
+}
+.store-link:hover { background: #a50d26; }
+.detail-link { font-size: 14px; font-weight: 700; }
+
+/* Detail view. */
+.back-link { margin: 18px 0 0; font-weight: 700; }
+.ticket-detail { margin-top: 12px; }
+.ticket-detail h2 { font-size: 26px; line-height: 1.25; }
+.ticket-detail h3 { margin-top: 16px; font-size: 16px; }
+
+/* Empty state. */
+.empty {
+  border: 1.5px dashed var(--line);
+  border-radius: 10px;
+  padding: 28px 20px;
+  margin: 18px 0;
+  text-align: center;
+  color: var(--ink-soft);
+}
+.empty strong { display: block; font-size: 18px; color: var(--ink); margin-bottom: 4px; }
+
+/* Method note and footer. */
+.method {
+  margin-top: 28px;
+  border-top: 2px solid var(--ink);
+  padding-top: 16px;
+  font-size: 14px;
+  color: var(--ink-soft);
+  max-width: 72ch;
+}
+.method h2 { font-size: 17px; color: var(--ink); margin: 0 0 6px; }
+.method p { margin: 0 0 8px; }
+.colophon { margin-top: 24px; font-size: 13px; color: var(--ink-soft); }
+
+/* Phone layout. */
+@media (max-width: 620px) {
+  .masthead h1 { font-size: 32px; }
+  .masthead { padding: 22px 16px 18px; }
+  .wrap { padding: 0 14px 40px; }
+  .stub { flex-basis: 72px; }
+  .stub-pct { font-size: 24px; }
+  .deal-prices .sale { font-size: 25px; }
+  .deal-name { font-size: 17px; }
+  .ticket-body { padding: 14px 14px 12px; }
+  .controls select { max-width: 100%; flex: 1 1 140px; }
+  .store-link { display: block; text-align: center; margin: 0 0 10px; }
+  .detail-link { display: block; text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friday Ledger - Black Friday Deal Finder</title>
+<meta name="description" content="Black Friday deals checked at the store on 27 November 2026: real prices, real discounts, and an honest verdict on each one.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c8102e'/%3E%3Ctext x='16' y='22' font-size='18' font-weight='bold' text-anchor='middle' fill='white' font-family='Arial'%3E%25%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <p class="dateline">Black Friday 2026 &middot; Friday 27 November</p>
+    <h1>Friday Ledger</h1>
+    <p class="tagline">A deal finder that reads the price at the store before it calls
+    something a deal. Every price below was checked on <strong>27 November 2026</strong>,
+    and every discount is worked out from the two prices shown.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div id="main-view">
+    <p class="stats"><span id="deal-count">18 deals</span><span id="stats-line"></span></p>
+
+    <section class="controls" aria-label="Find a deal">
+      <div class="controls-row">
+        <label for="search">Search</label>
+        <input type="search" id="search" placeholder="Try Dyson, TV, AirPods, LEGO&hellip;" autocomplete="off">
+        <label for="store-filter">Store</label>
+        <select id="store-filter"></select>
+        <label for="discount-filter">At least</label>
+        <select id="discount-filter">
+          <option value="0">Any discount</option>
+          <option value="25">25% off</option>
+          <option value="40">40% off</option>
+          <option value="50">50% off</option>
+        </select>
+        <label for="sort-order">Sort by</label>
+        <select id="sort-order">
+          <option value="best">Best deals first</option>
+          <option value="discount">Biggest discount</option>
+          <option value="savings">Biggest saving in dollars</option>
+          <option value="price-low">Lowest price</option>
+          <option value="price-high">Highest price</option>
+        </select>
+      </div>
+      <div class="pills" id="category-pills" role="group" aria-label="Category"></div>
+    </section>
+
+    <main class="deal-list" id="deal-list" aria-live="polite"></main>
+
+    <div class="empty" id="empty-note" hidden>
+      <strong>No deals match that search.</strong>
+      Clear the search box or pick another category, store or discount.
+      <p><button type="button" class="pill" id="clear-filters">Show all deals again</button></p>
+    </div>
+
+    <section class="method">
+      <h2>How prices were checked</h2>
+      <p>Each deal was found and checked on Friday 27 November 2026 by reading the
+      price on the store's own product page, or in a deals report that names the
+      store and the price. The sale price and the usual price are the numbers the
+      store showed; the discount is the difference between them. The verdict on
+      each deal says whether it is really a deal: an all-time low is the lowest
+      price we could verify, a strong deal is a real cut under the usual price,
+      and a routine sale is a normal sale price.</p>
+      <p>Prices move all day on Black Friday, and stock runs out. Always confirm
+      the price at checkout before you buy. This site takes no payment and earns
+      nothing from the links; they go straight to the store.</p>
+    </section>
+  </div>
+
+  <div id="deal-detail" hidden></div>
+
+  <p class="colophon">Friday Ledger &middot; Black Friday 2026 &middot; Prices checked
+  27 Nov 2026 (WIB) &middot; Deals end when the stores say so, most run through
+  Cyber Monday, 30 November 2026.</p>
+</div>
+</body>
+</html>
